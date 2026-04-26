@@ -1,0 +1,54 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #1a1208;
+  --sand:      #f5f0e8;
+  --sand2:     #ede6d6;
+  --gold:      #c8963e;
+  --gold-lt:   #e8bf7a;
+  --sage:      #5a7a5a;
+  --terra:     #b85c38;
+  --sky:       #3a6b8a;
+  --white:     #fdfaf5;
+  --muted:     #7a6e5e;
+  --border:    #d8cfc0;
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(26,18,8,.10);
+  --shadow-lg: 0 12px 48px rgba(26,18,8,.14);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.2;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--sand2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; } 50% { opacity: .4; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.fade-up { animation: fadeUp .5s ease both; }
